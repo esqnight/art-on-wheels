@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ART ON WHEELS — порошковая покраска дисков в Красноярске</title>
+<meta name="description" content="Порошковая покраска четырёх дисков от 9 000 ₽, проточка на ЧПУ, правка и сварка. Бесплатные подменные колёса. Красноярск, Калинина, 47Д.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff5a1f' d='M0 35L15 5H25L10 35M15 35L30 5H40L25 35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<main>
+<section id="home">
+<header><div class="wrap bar">
+<a href="#home" class="brand"><svg viewBox="0 0 59 32"><path fill="#ff5a1f" d="M0 31 17 1h10L10 31zm16 0L33 1h10L26 31zm16 0L49 1h10L42 31z"/></svg>ART ON WHEELS</a>
+<span class="city"><i data-lucide="map-pin"></i>Красноярск</span>
+<nav><a href="#prices">Услуги</a><a href="#process">Как работаем</a><a href="#contacts">Контакты</a></nav>
+<a class="vk" href="https://vk.ru/artonwheels24" aria-label="ВКонтакте" target="_blank" rel="noopener"><svg viewBox="0 0 24 16"><path fill="currentColor" d="M0 1h4c.3 5 2.6 8 4.9 9V1h4v5.2C15.4 6 18 3 18.8 1H23c-.8 3-3.1 5.5-5.5 7 2.4 1.2 5 3.6 6 7h-4.4c-1.1-2.8-3.4-5-6.2-5.3V15C4.9 15 1 10 0 1"/></svg></a>
+<a class="btn white" href="#calc">Рассчитать комплект <i data-lucide="arrow-up-right"></i></a>
+<button id="menu" aria-label="Меню" aria-expanded="false"><i data-lucide="menu"></i></button>
+</div></header>
+<div class="stage"><canvas id="road"></canvas><div id="car" aria-hidden="true"></div>
+<div class="wrap copy">
+<div class="eyebrow">Мастерская дисков · Красноярск</div>
+<h1>Порошковая<br>покраска <span>и</span><br><em>алмазная<br>проточка дисков</em></h1>
+<p>С бесплатными подменными колёсами<br>на время работ</p>
+<div class="facts">
+<div><i data-lucide="disc-3"></i><b>0 ₽</b><small>Подменные<br>колёса</small></div>
+<div><i data-lucide="crosshair"></i><b>ЧПУ станок</b><small>Заводская<br>проточка</small></div>
+<div><i data-lucide="shield-check"></i><b>3 года</b><small>Гарантия от<br>отслоения</small></div>
+</div></div>
+<button id="pause" aria-label="Остановить движение">Ⅱ</button>
+</div>
+<div class="wrap panel config">
+<div><label>Цвет и финиш</label><div id="finishes"></div><output id="paint"></output></div>
+<div><label>Диаметр дисков</label><div class="sizes"></div></div>
+<div class="cost"><label>За 4 диска</label><strong class="price"></strong></div>
+<a class="btn" id="fix" href="#contacts">Зафиксировать цену <i data-lucide="arrow-up-right"></i></a>
+</div></section>
+<section class="wrap block" id="result">
+<div class="eyebrow">01 / Реставрация</div><h2>До и после обработки</h2>
+<div class="split"><div class="compare panel"><div id="after"></div><div id="before"></div><span>Было</span><span>Стало</span><div class="divider"><i data-lucide="move-horizontal"></i></div><input type="range" aria-label="Сравнить состояние диска" min="0" max="100" value="50"></div>
+<div class="steps">
+<article><i data-lucide="wind"></i><h3>Пескоструйная очистка</h3><p>Удаляем старую краску и окислы. Выравниваем повреждённый кант и готовим металл к окраске.</p></article>
+<article><i data-lucide="flame"></i><h3>Полимеризация при 200 °C</h3><p>В печи порошок плавится и образует сплошное покрытие на ободе и спицах.</p></article>
+<article><i data-lucide="sparkles"></i><h3>Акриловый защитный лак</h3><p>Закрываем поверхность прозрачным слоем. Лак придаёт глубину цвету и защищает металл от влаги.</p></article>
+</div></div></section>
+<section id="prices" class="wrap block"><div class="eyebrow">02 / Прайс-лист</div><h2>Услуги мастерской</h2><div class="services"></div></section>
+<section id="calc" class="wrap block"><div class="eyebrow">03 / Калькулятор</div><h2>Рассчитайте комплект</h2>
+<div class="split"><div class="settings"><label>Диаметр дисков</label><div class="sizes"></div>
+<label for="coat">Покрытие</label><select id="coat"><option>Сатин</option><option>Глянцевое</option><option>Матовое</option><option>Алмазная проточка</option><option>Кэнди-лак</option></select>
+<label>Дополнительные работы</label>
+<div id="extras"><label><input type="checkbox" value="Правка геометрии"> Правка геометрии</label><label><input type="checkbox" value="Шиномонтаж"> Шиномонтаж</label><label><input type="checkbox" value="Аргонная сварка"> Аргонная сварка</label></div></div>
+<div class="panel bill"><label>Покраска четырёх дисков</label><strong class="price"></strong><p class="summary"></p><p>Подменные колёса <b>0 ₽</b></p><a href="#contacts" class="btn">Записаться <i data-lucide="arrow-up-right"></i></a></div></div></section>
+<section id="process" class="wrap block"><div class="eyebrow">04 / Технология</div><h2>Как мы работаем</h2>
+<div class="process"><article><b>01</b><h3>Приёмка</h3><p>Осматриваем диски и ставим бесплатные подменные колёса.</p></article>
+<article><b>02</b><h3>Очистка</h3><p>Бережно очищаем металл пескоструем и проверяем геометрию.</p></article>
+<article><b>03</b><h3>Покраска</h3><p>Наносим порошок, запекаем в печи и покрываем лаком.</p></article>
+<article><b>04</b><h3>Выдача</h3><p>Проверяем покрытие и возвращаем комплект с гарантией на 3 года.</p></article></div>
+<h2>Частые вопросы</h2>
+<details><summary>Как получить бесплатные подменные колёса?</summary><p>При записи сообщите модель автомобиля и размер дисков. Мы проверим наличие подходящего комплекта и установим его на время покраски. Шиномонтаж оплачивается отдельно. Машину также можно оставить на охраняемой территории мастерской.</p></details>
+<details><summary>Не портит ли пескоструй металл?</summary><p>Слишком грубый абразив может повредить поверхность. Перед очисткой подбираем режим с учётом сплава и состояния диска, после неё проверяем кромки и посадочные места.</p></details>
+<details><summary>Как лак выдерживает сибирскую зиму и реагенты?</summary><p>Целый слой лака отделяет металл от влаги и дорожной соли. Зимой регулярно смывайте реагенты, а глубокие сколы лучше устранить до появления окислов. Гарантия от отслоения покрытия — 3 года.</p></details>
+<details><summary>Сколько времени занимает покраска?</summary><p>Срок зависит от состояния дисков, правки и проточки. Пришлите фото комплекта в ВК — мастер оценит объём работ и согласует дату выдачи.</p></details></section>
+<section id="contacts"><div class="wrap block split"><div><div class="eyebrow">05 / Контакты</div><h2>Запись<br>в мастерскую</h2>
+<a class="phone" href="tel:+79233736000">+7 923 373-60-00</a><p>Красноярск, ул. Калинина, 47Д<br>Ежедневно с 11:00 до 20:00</p><a class="link" href="https://vk.ru/artonwheels24" target="_blank" rel="noopener">Сообщество ВКонтакте ↗</a></div>
+<form class="panel"><label>Имя<input required name="client" autocomplete="name" maxlength="70"></label><label>Телефон<input type="tel" required name="phone" autocomplete="tel" minlength="10" maxlength="22" pattern="[+0-9 \(\)\-]+" placeholder="+7"></label><label>Марка авто / диаметр дисков<input required name="car" maxlength="100" placeholder="Например, BMW 3 / R18"></label>
+<p class="summary"></p><button class="btn">Подготовить заявку <i data-lucide="arrow-up-right"></i></button><small>Проверьте заявку и отправьте её мастеру в ВК. Мастер подтвердит цену и время записи.</small>
+<div hidden id="draft"><textarea readonly aria-label="Текст заявки" rows="7"></textarea><button type="button" id="copy">Скопировать заявку</button> <a class="link" href="https://vk.me/artonwheels24" target="_blank" rel="noopener">Открыть чат ВК ↗</a></div></form></div></section>
+</main><footer class="wrap">© ART ON WHEELS <a href="#home">Наверх ↑</a></footer>
+</body></html>
