@@ -7,7 +7,26 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff5a1f' d='M0 35L15 5H25L10 35M15 35L30 5H40L25 35'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+#home{padding-bottom:28px}
+#home .config{padding-block:18px}
+#home #road{left:44%;width:56%;mask-image:linear-gradient(90deg,transparent,black 48%)}
+#home #car{display:grid;place-items:center}
+#home #car canvas{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent),linear-gradient(#000 81%,transparent 100%);mask-composite:intersect}
+#home .credit{position:absolute;right:calc(5% + 50px);bottom:35px;font:11px Manrope,sans-serif;color:#91949c}
+#home .credit:hover{color:white}
+@media(min-width:971px){
+ #home .config .sizes button{height:44px}
+ #home .config #paint{margin-top:9px}
+ #home .stage{min-height:0}
+ #home .copy{padding-block:clamp(24px,4vh,42px)}
+}
+@media(max-width:720px){
+ #home #road{left:0;width:100%;mask-image:linear-gradient(transparent,black 38%,transparent 92%)}
+ #home .credit{bottom:118px;left:5%;right:auto;font-size:10px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
@@ -35,6 +54,7 @@
 <div><i data-lucide="crosshair"></i><b>ЧПУ станок</b><small>Заводская<br>проточка</small></div>
 <div><i data-lucide="shield-check"></i><b>3 года</b><small>Гарантия от<br>отслоения</small></div>
 </div></div>
+<a class="credit" href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Ferrari 458 Italia · 3D by vicent091036</a>
 <button id="pause" aria-label="Остановить движение">Ⅱ</button>
 </div>
 <div class="wrap panel config">
